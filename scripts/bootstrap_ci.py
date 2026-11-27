@@ -4,6 +4,7 @@
 Uses the stock onboarding/auth/config-flow APIs from HA 2026.9.2.
 Refuses existing users; credentials stay in the ephemeral runner environment.
 """
+import http.client
 import json
 import os
 import secrets
@@ -34,7 +35,7 @@ def wait_ready():
     while time.monotonic() < deadline:
         try:
             return request('/api/onboarding')
-        except (urllib.error.URLError, TimeoutError):
+        except (OSError, http.client.HTTPException):
             time.sleep(3)
     raise RuntimeError('Home Assistant did not start within five minutes.')
 
