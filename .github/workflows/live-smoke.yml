@@ -1,0 +1,74 @@
+name: Live virtual-endpoint reproduction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-smoke.yml'
+      - 'scripts/bootstrap_ci.py'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Prepare isolated lab
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          bash lab.sh doctor
+          docker compose pull
+          docker compose up -d
+      - name: Configure stock MQTT 5 integration
+        run: python scripts/bootstrap_ci.py
+      - name: Reload native automations and wait for API
+        run: |
+          docker compose restart homeassistant
+          python - <<'PY'
+          import os, time, urllib.error, urllib.request
+          end = time.monotonic() + 180
+          while time.monotonic() < end:
+              try:
+                  req = urllib.request.Request('http://127.0.0.1:18123/api/states',
+                      headers={'Authorization': 'Bearer ' + os.environ['HA_TOKEN']})
+                  with urllib.request.urlopen(req, timeout=10) as response:
+                      if response.status == 200:
+                          break
+              except (urllib.error.URLError, TimeoutError):
+                  pass
+              time.sleep(3)
+          else:
+              raise SystemExit('Home Assistant did not restart.')
+          time.sleep(10)
+          PY
+          bash lab.sh check
+      - name: Run five repetitions with fresh event evidence
+        run: .venv/bin/python run.py --repetitions 5
+      - name: Independently reclassify the fresh event log
+        run: |
+          for result in results/*; do
+            python verify_evidence.py "$result"
+          done
+      - name: Preserve fresh evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: fresh-virtual-endpoint-evidence
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Remove disposable containers and volumes
+        if: always()
+        run: docker compose down --volumes
