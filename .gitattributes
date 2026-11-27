@@ -1,3 +1,7 @@
 # Canonical experiment evidence is preserved byte-for-byte.
 evidence/canonical-5rep/*.csv -text
 evidence/canonical-5rep/*.jsonl -text
+
+# Fresh CI evidence retains original CSV line endings.
+evidence/ci-20261127/*.csv -text
+evidence/ci-20261127/*.jsonl -text
