@@ -6,7 +6,9 @@ A reproducible systems experiment that measures **receipt, queueing, and executi
 
 **Recorded result:** in the five-repetition controlled run, queued short-deadline commands executed late in 5/5 trials. Admission-time checking also allowed late execution in 5/5; execution-time checking rejected those commands in 5/5. The endpoint was virtual, and worker occupancy was an explicitly configured eight-second delay.
 
-[Recorded evidence](evidence/canonical-5rep/) · [Frozen experiment contract](CONTRACT.md) · [Classifier](measurement.py) · [Validation record](VALIDATION.md)
+[Fresh CI reproduction](evidence/ci-20261127/) · [Two-minute demo](DEMO.md) · [Recorded evidence](evidence/canonical-5rep/) · [Frozen experiment contract](CONTRACT.md) · [Classifier](measurement.py) · [Validation record](VALIDATION.md)
+
+**Fresh reproduction:** the [26 November CI run](https://github.com/AYUSHMIT/mqtt-expiry-actuation-pilot/actions/runs/45919566397) repeated all 40 trials in a disposable stock lab and obtained the same per-cell outcomes. Its raw evidence is preserved separately in [evidence/ci-20261127/](evidence/ci-20261127/).
 
 ## Inspect the result in one minute
 

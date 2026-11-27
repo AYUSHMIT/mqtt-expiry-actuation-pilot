@@ -25,13 +25,16 @@ jobs:
       - name: Run unit and verifier regression tests
         run: python -m unittest discover -s tests -v
       - name: Reclassify the preserved experiment
-        run: python verify_evidence.py
+        run: |
+          python verify_evidence.py
+          python verify_evidence.py evidence/ci-20261127
       - name: Check syntax and configuration
         run: |
-          python -m py_compile run.py measurement.py verify_evidence.py tests/test_measurement.py tests/test_evidence.py
+          python -m py_compile run.py measurement.py verify_evidence.py tests/test_measurement.py tests/test_evidence.py scripts/bootstrap_ci.py
           bash -n lab.sh
           docker compose config --quiet
       - name: Verify current and frozen source checksums
         run: |
           sha256sum -c CHECKSUMS.sha256
           sha256sum -c evidence/canonical-5rep/SHA256SUMS.txt
+          sha256sum -c evidence/ci-20261127/SHA256SUMS.txt

@@ -1,5 +1,13 @@
 # Validation record
 
+## Fresh live CI reproduction — 26 November 2026
+
+[Run 45919566397](https://github.com/AYUSHMIT/mqtt-expiry-actuation-pilot/actions/runs/45919566397) completed five repetitions on the pinned stock Docker stack. All 40 trial rows were recorded: 20 on-time virtual actuations, 10 late virtual actuations, five execution-time rejections, and five broker-control passes. The controlled baseline and admission-only short-deadline cases were each late in 5/5 trials. Execution-time checking rejected 5/5 corresponding commands. The declared stock-reproduction gate passed.
+
+The saved-event verifier passed in CI and after downloading the artifact. Unchanged raw files, actual image digests, and provenance are preserved in [evidence/ci-20261127/](evidence/ci-20261127/). No physical actuator was tested. This does not establish a new research claim.
+
+The separate offline matrix passes on Python 3.10 and 3.12. The original frozen experiment sources and canonical September evidence remain unchanged.
+
 ## Offline review — 16 November 2026
 
 The current suite passes 16 tests: the original 11 classifier/configuration tests and five offline-verifier integration tests. The verifier reproduces all 35 application classifications from the canonical raw event journal, checks five recorded broker-control outcomes against the CSV, and checks the complete 40-row matrix and recomputed summary. Its tests reject temporary copies with missing trials, altered summaries, missing native actuation events, and an invalid-run marker.

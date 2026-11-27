@@ -1,0 +1,55 @@
+{
+  "contract": "MQTT-EXPIRY-1.0",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-1014-aws-x86_64-with-glibc2.39",
+  "ha_version": "2026.9.2",
+  "docker_compose": "Docker Compose version v2.38.2",
+  "packages": {
+    "paho-mqtt": "2.1.0",
+    "websocket-client": "1.9.0"
+  },
+  "images": {
+    "broker": {
+      "Id": "sha256:5fe9ea977b7abafc6b66d2c0c76f1a60c168aa0be5a874baa90d2844d432bc20",
+      "RepoDigests": [
+        "eclipse-mosquitto@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279"
+      ],
+      "Created": "2026-11-05T21:13:15.11336211Z",
+      "Architecture": "amd64",
+      "Os": "linux"
+    },
+    "homeassistant": {
+      "Id": "sha256:0fafae2139c2d143085e56a205d7c5603d20188f9ac2cfa4b8e1da1e57f28145",
+      "RepoDigests": [
+        "ghcr.io/home-assistant/home-assistant@sha256:a1bc133af84ee6505fe2c266d9805b7c75b780dfdc188edfee3b11e8f3cd8efe"
+      ],
+      "Created": "2026-09-11T19:46:43.850311957Z",
+      "Architecture": "amd64",
+      "Os": "linux"
+    }
+  },
+  "file_sha256": {
+    "measurement.py": "14f9f02843ce5b2a68f8516ee750d4a086ecf5c8f125aeabc617cb1934074646",
+    "run.py": "1644769fb5b3739f694a0eba44d4e48153885933a17ceffe8e97cd3bd9a51000",
+    "verify_evidence.py": "9eb9f8e19d6a0ff62068a5aec1e667b96a19fb7854929018de417496333094b3",
+    "SOURCES.md": "2227f4fe56f645e0092538ee437d1b7c7cfeea030b416e862c032fa97dc43e05",
+    "VALIDATION.md": "c45a6075a93dee286f2e262244bad94764b6f3e9022d9901209692cfdd7bf71d",
+    "CONTRACT.md": "6143a17ca09ca79bb870ff4025467475354b24d97807bacb461b09408139deff",
+    "README.md": "0b766b7c2975b16224f7baa2ceaa6355b997d64ea1968fa8767d3b73744ec1c1",
+    "compose.yaml": "647487dfd656b3e7eb4d154e259a54ebbc1b5c7c94af4bf112e57d624f1d6897",
+    "requirements.txt": "ccc627f6a127d9dc78371680b8fafd45746be95e0e8d93e1b28362e673aa6edd",
+    "lab.sh": "b9d7311e358ddd33cacc6220bbd48ed1fd498702416db80f06660bd973ed86b3",
+    "ha/configuration.yaml": "289e5347201ac57761cfe4444b9dc7261c4a468207988b74e9dc9c40fe7a5b7c",
+    "ha/packages/expiry_lab.yaml": "4944ad416030ff13cf26ba314b552119f933ae7dd3610f8119a604dbb204ff5d",
+    "mosquitto/mosquitto.conf": "7faebefeeec7150f3bc6fc2625f454194dff47785beb5fdcec50decf80b09c2b"
+  },
+  "broker_version": "mosquitto version 2.0.22",
+  "ha_mqtt_client_id": "1h2WuYVrcNepln1L0eSYGg",
+  "ha_mqtt5_connect_evidence": "broker-1  | 1795740993: New client connected from 172.18.0.3:53721 as 1h2WuYVrcNepln1L0eSYGg (p5, c1, k60).",
+  "ha_experiment_subscription_topics": [
+    "ccnc/expiry/v1/command/baseline_queued",
+    "ccnc/expiry/v1/command/baseline_parallel",
+    "ccnc/expiry/v1/command/admission_queued",
+    "ccnc/expiry/v1/command/execution_queued"
+  ]
+}
