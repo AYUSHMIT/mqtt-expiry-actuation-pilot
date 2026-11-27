@@ -1,5 +1,7 @@
 # MQTT Expiry Actuation Pilot
 
+[![Tests](https://github.com/AYUSHMIT/mqtt-expiry-actuation-pilot/actions/workflows/tests.yml/badge.svg)](https://github.com/AYUSHMIT/mqtt-expiry-actuation-pilot/actions/workflows/tests.yml)
+
 A reproducible systems experiment that measures **receipt, queueing, and execution** of MQTT commands in stock Home Assistant. It compares broker-side expiry, admission-time deadline checks, and execution-time deadline checks using native virtual buttons and an external Python observer.
 
 **Recorded result:** in the five-repetition controlled run, queued short-deadline commands executed late in 5/5 trials. Admission-time checking also allowed late execution in 5/5; execution-time checking rejected those commands in 5/5. The endpoint was virtual, and worker occupancy was an explicitly configured eight-second delay.
